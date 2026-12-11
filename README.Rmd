@@ -64,7 +64,7 @@ remotes::install_github("max578/quorum")
 Two lenses, built from draws already in hand, compared and resolved through a
 declared policy:
 
-```{r example}
+```{r example, message = FALSE}
 library(quorum)
 
 set.seed(1)
