@@ -106,9 +106,6 @@ this vignette fast.
 
 tmb_lens <- lens_tmb(chains = 2L, iter = 1000L)
 tmb_draws <- tmb_lens@fit(y ~ 1 + (1 | g), data_toy)
-#> Warning: Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
-#> Running the chains for more iterations may help. See
-#> https://mc-stan.org/misc/warnings.html#tail-ess
 tmb_draws@source
 #> [1] "glmmTMB+tmbstan"
 names(tmb_draws@draws)
@@ -181,21 +178,21 @@ nothing about their agreement can be explained by something they share.
 
 agree <- agreement_pairwise(tmb_draws, hub_draws)
 agree
-#>         param    mean_a    mean_b      sd_a      sd_b sd_ratio   q025_diff
-#> 1 (Intercept) 1.9546004 1.9299431 0.3558124 0.3173628 1.121153 -0.07783524
-#> 2        sd_g 0.6845251 0.6602964 0.4439164 0.3786347 1.172413 -0.03778684
+#>         param    mean_a    mean_b      sd_a      sd_b sd_ratio  q025_diff
+#> 1 (Intercept) 1.9751984 1.9299433 0.3330757 0.3173615 1.049515  0.1208578
+#> 2        sd_g 0.6450486 0.6602932 0.4486025 0.3786328 1.184796 -0.1342575
 #>   q975_diff wasserstein_1 mean_shift_sd     w1_sd    verdict
-#> 1 0.1447766    0.03626885    0.06929863 0.1019325 discordant
-#> 2 0.3894047    0.08930809    0.05457932 0.2011822 discordant
-#>                                 reason
-#> 1 Wasserstein-1 0.10 SD; SD ratio 1.12
-#> 2 Wasserstein-1 0.20 SD; SD ratio 1.17
+#> 1 0.1726193    0.04229942    0.13587045 0.1269964 discordant
+#> 2 0.1950900    0.08295117    0.03398236 0.1849102 discordant
+#>                                      reason
+#> 1 mean shift 0.14 SD; Wasserstein-1 0.13 SD
+#> 2      Wasserstein-1 0.18 SD; SD ratio 1.18
 ```
 
 | param       | mean_a | mean_b | sd_ratio | w1_sd | verdict    |
 |:------------|-------:|-------:|---------:|------:|:-----------|
-| (Intercept) |  1.955 |   1.93 |    1.121 | 0.102 | discordant |
-| sd_g        |  0.685 |   0.66 |    1.172 | 0.201 | discordant |
+| (Intercept) |  1.975 |   1.93 |    1.050 | 0.127 | discordant |
+| sd_g        |  0.645 |   0.66 |    1.185 | 0.185 | discordant |
 
 Per-component agreement, TMB lens (a) against the hub’s INLA lens (b).
 {.table}
@@ -241,9 +238,6 @@ verdict <- quorum(
   list(tmb_lens, hub_lens), spec = y ~ 1 + (1 | g), data = data_toy,
   policy = quorum_policy(order = c("inla", "tmb"), min_lenses = 2L)
 )
-#> Warning: Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
-#> Running the chains for more iterations may help. See
-#> https://mc-stan.org/misc/warnings.html#tail-ess
 verdict
 #> <quorum verdict> status: discordant
 #>   lenses: 2 (2 contributing, 0 abstained)
@@ -280,7 +274,7 @@ my_lens <- lens(
 my_lens@fit(NULL, data_toy)
 #> <quorum::quorum_draws>
 #>  @ kind       : chr "parameters"
-#>  @ draws      :List of 1
+#>  @ draws      : List of 1
 #>  .. $ (Intercept): num [1:200] 1.463 1.136 1.447 2.181 0.758 ...
 #>  @ grid       : NULL
 #>  @ n          : int 200
@@ -303,7 +297,7 @@ when it looks for what the two lenses have in common.
 
 ## Read
 
-On this run the intercept sits 0.1 reference SDs apart under the
+On this run the intercept sits 0.13 reference SDs apart under the
 Wasserstein-1 distance, and the pair’s overall verdict is `discordant`.
 The front door carries the `inla` lens’s answer regardless –
 [`quorum()`](https://max578.github.io/quorum/reference/quorum.md)
@@ -353,13 +347,13 @@ Package versions follow.
 ``` r
 
 sessionInfo()
-#> R version 4.6.1 (2026-06-24)
+#> R version 4.6.2 (2026-10-29)
 #> Platform: x86_64-pc-linux-gnu
-#> Running under: Ubuntu 24.04.5 LTS
+#> Running under: Ubuntu 26.04.1 LTS
 #> 
 #> Matrix products: default
 #> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 #> 
 #> locale:
 #>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -380,36 +374,36 @@ sessionInfo()
 #>  [1] tidyselect_1.2.1             viridisLite_0.4.3           
 #>  [3] glmmTMB_1.1.15.2             dplyr_1.2.1                 
 #>  [5] farver_2.1.2                 loo_2.10.1                  
-#>  [7] S7_0.2.2                     fastmap_1.2.0               
+#>  [7] S7_1.0.1                     fastmap_1.2.0               
 #>  [9] INLA_26.08.07                digest_0.6.39               
-#> [11] lifecycle_1.0.5              sf_1.1-3                    
-#> [13] StanHeaders_2.39.1           processx_3.9.0              
+#> [11] lifecycle_1.0.5              sf_1.1-4                    
+#> [13] StanHeaders_2.39.1.1         processx_3.10.0             
 #> [15] magrittr_2.0.5               kernR_0.10.0.9000           
-#> [17] compiler_4.6.1               rlang_1.3.0                 
-#> [19] sass_0.4.10                  tools_4.6.1                 
+#> [17] compiler_4.6.2               rlang_1.3.0                 
+#> [19] sass_0.5.0                   tools_4.6.2                 
 #> [21] yaml_2.3.12                  data.table_1.18.6.1         
 #> [23] knitr_1.52                   labeling_0.4.3              
 #> [25] pkgbuild_1.4.8               classInt_0.4-11             
-#> [27] RColorBrewer_1.1-3           PESTO_0.11.1.9000           
-#> [29] KernSmooth_2.23-26           withr_3.0.3                 
+#> [27] RColorBrewer_1.1-3           PESTO_0.12.0.9000           
+#> [29] KernSmooth_2.23-27           withr_3.0.3                 
 #> [31] numDeriv_2016.8-1.1          desc_1.4.3                  
-#> [33] grid_4.6.1                   stats4_4.6.1                
+#> [33] grid_4.6.2                   stats4_4.6.2                
 #> [35] e1071_1.7-17                 inline_0.3.21               
-#> [37] ggplot2_4.0.3                scales_1.4.0                
-#> [39] MASS_7.3-65                  cli_3.6.6                   
-#> [41] rmarkdown_2.32               ragg_1.5.2                  
+#> [37] ggplot2_4.0.5                scales_1.4.0                
+#> [39] MASS_7.3-66                  cli_3.6.6                   
+#> [41] rmarkdown_2.32               ragg_1.6.0                  
 #> [43] reformulas_0.4.4             generics_0.1.4              
-#> [45] otel_0.2.0                   RcppParallel_6.2.1          
-#> [47] minqa_1.2.8                  DBI_1.3.0                   
+#> [45] otel_0.3.0                   RcppParallel_6.2.1          
+#> [47] minqa_1.2.8                  DBI_1.4.0                   
 #> [49] cachem_1.1.0                 proxy_0.4-29                
 #> [51] rstan_2.32.7                 tmbstan_1.2.1               
-#> [53] splines_4.6.1                parallel_4.6.1              
-#> [55] matrixStats_1.5.0            vctrs_0.7.3                 
-#> [57] boot_1.3-32                  Matrix_1.7-5                
+#> [53] splines_4.6.2                parallel_4.6.2              
+#> [55] matrixStats_1.5.0            vctrs_0.7.4                 
+#> [57] boot_1.3-32                  Matrix_1.7-6                
 #> [59] sandwich_3.1-3               jsonlite_2.0.0              
 #> [61] callr_3.8.0                  orchestraManifest_0.2.0.9000
-#> [63] RTMB_2.0                     systemfonts_1.3.2           
-#> [65] jquerylib_0.1.4              flexyBayes_0.18.1           
+#> [63] RTMB_2.0                     systemfonts_1.3.6           
+#> [65] jquerylib_0.1.4              flexyBayes_0.21.2           
 #> [67] units_1.0-1                  glue_1.8.1                  
 #> [69] nloptr_2.2.1                 pkgdown_2.2.1               
 #> [71] ps_1.9.3                     codetools_0.2-20            
@@ -417,13 +411,13 @@ sessionInfo()
 #> [75] lme4_2.1-0                   tibble_3.3.1                
 #> [77] pillar_1.11.1                htmltools_0.5.9             
 #> [79] R6_2.6.1                     fmesher_0.8.0               
-#> [81] TMB_1.9.25                   textshaping_1.0.5           
+#> [81] TMB_1.9.27                   textshaping_1.1.0           
 #> [83] Rdpack_2.6.6                 evaluate_1.0.5              
-#> [85] lattice_0.22-9               rbibutils_2.4.1             
+#> [85] lattice_0.23-1               rbibutils_2.4.1             
 #> [87] bslib_0.12.0                 MatrixModels_0.5-4          
-#> [89] class_7.3-23                 Rcpp_1.1.2                  
-#> [91] gridExtra_2.3.1              nlme_3.1-169                
-#> [93] mgcv_1.9-4                   xfun_0.62                   
+#> [89] class_7.3-24                 Rcpp_1.1.2                  
+#> [91] gridExtra_2.3.1              nlme_3.1-171                
+#> [93] mgcv_1.9-4                   xfun_0.63                   
 #> [95] fs_2.1.0                     zoo_1.9-1                   
 #> [97] pkgconfig_2.0.3
 ```

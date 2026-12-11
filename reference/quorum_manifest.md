@@ -64,7 +64,7 @@ quorum_manifest(v)
 #>  @ run_id            : chr "quorum-ea231aa96be8"
 #>  @ method            : chr "quorum:consensus"
 #>  @ seed              : int NA
-#>  @ params            :'data.frame':  2 obs. of  10 variables:
+#>  @ params            : 'data.frame': 2 obs. of  10 variables:
 #>  .. $ lens       : chr  "one" "two"
 #>  .. $ grounded   : logi  TRUE TRUE
 #>  .. $ abstained  : logi  FALSE FALSE
@@ -97,12 +97,12 @@ quorum_manifest(v)
 #>  ..  ..$ independence_caveat : chr "Agreement between lenses fitted to the same data is agreement, not corroboration of a shared data fact."
 #>  .. - attr(*, "class")= chr "manifest_summary"
 #>  @ consumed_manifests: list()
-#>  @ metadata          :List of 5
+#>  @ metadata          : List of 5
 #>  .. $ derived            : logi FALSE
 #>  .. $ grounding          : chr "grounded"
 #>  .. $ lenses             : chr [1:2] "one" "two"
 #>  .. $ status             : chr "discordant"
 #>  .. $ independence_caveat: chr "Agreement between lenses fitted to the same data is agreement, not corroboration of a shared data fact."
-#>  @ timestamp         : POSIXct[1:1], format: "2026-10-29 04:11:59"
+#>  @ timestamp         : POSIXct[1:1], format: "2026-12-11 09:20:02"
 #>  @ data_hash         : chr "sha256:ea231aa96be845e9fec5fde370ead8fbdb1a8142efffd97b55b9cd085dc6750d"
 ```
