@@ -293,20 +293,32 @@ emit_koine <- function(fb, data, n_samples = 4000L, seed = 1L,
 }
 
 # Scale awareness for koine's fixed priors. Returns the centring and scaling
-# applied before the fit: the Gaussian response is centred on its mean and
-# scaled by its SD; every non-intercept covariate with positive spread is
-# scaled by its SD; nothing is centred on the covariate side, so the intercept
-# keeps its meaning. Other families keep the response as given (the
-# coefficients live on the link scale).
+# applied before the fit: every non-intercept covariate with positive spread is
+# scaled by its SD, and nothing is centred on the covariate side. The Gaussian
+# response is scaled by its SD, and it is centred on its mean only when the
+# design columns can add up to a constant column -- an intercept, or the full
+# set of levels of a factor in a model written without one (`y ~ 0 + f`).
+# `centre_weights` records how much of the mean each column's coefficient must
+# take back: all of it for the intercept, all of it for every level of such a
+# factor. A design that cannot make a constant gets no centring, because
+# centring would then change the model. Other families keep the response as
+# given (the coefficients live on the link scale) and get no centring either.
 .koine_scaling <- function(x, y, family, standardise) {
   fam <- if (is.list(family)) family$family else family
   fam <- if (is.null(fam)) "gaussian" else as.character(fam)[1L]
   x_scale <- stats::setNames(rep(1, ncol(x)), colnames(x))
+  centre_weights <- stats::setNames(rep(0, ncol(x)), colnames(x))
   y_center <- 0
   y_scale <- 1
   if (isTRUE(standardise)) {
     if (identical(fam, "gaussian")) {
-      y_center <- mean(y)
+      # the combination of design columns that makes the constant, if any
+      a <- qr.coef(qr(x), rep(1, nrow(x)))
+      a[is.na(a)] <- 0
+      if (max(abs(x %*% a - 1)) < 1e-8) {
+        y_center <- mean(y)
+        centre_weights <- stats::setNames(y_center * a, colnames(x))
+      }
       s_y <- stats::sd(y)
       if (is.finite(s_y) && s_y > 0) y_scale <- s_y
     }
@@ -316,28 +328,29 @@ emit_koine <- function(fb, data, n_samples = 4000L, seed = 1L,
       if (is.finite(s_x) && s_x > 0) x_scale[[j]] <- s_x
     } # ends j, over the design columns
   }
-  list(y_center = y_center, y_scale = y_scale, x_scale = x_scale)
+  list(y_center = y_center, y_scale = y_scale, x_scale = x_scale,
+       centre_weights = centre_weights)
 }
 
 # Map the canonical draws fitted on the standardised design back to the
-# original scale: intercept = centre + scale * b0; a covariate coefficient =
-# scale * b / sd(x); the residual and group SDs = scale * SD. A canonical name
-# the design does not carry is a mapping defect and stops rather than passing
-# an unscaled draw through as if it were on the original scale.
+# original scale: a coefficient = scale * b / sd(x) + its share of the mean
+# (`centre_weights`; the intercept, with sd 1, takes the whole mean back); the
+# residual and group SDs = scale * SD. A canonical name the design does not
+# carry is a mapping defect and stops rather than passing an unscaled draw
+# through as if it were on the original scale.
 .koine_unscale_draws <- function(draws, scaling) {
   vars <- dimnames(draws)[[3L]]
   for (k in seq_along(vars)) {
     v <- vars[k]
-    if (identical(v, "(Intercept)")) {
-      draws[, , k] <- scaling$y_center + scaling$y_scale * draws[, , k]
-    } else if (identical(v, "sigma") || startsWith(v, "sd_")) {
+    if (identical(v, "sigma") || startsWith(v, "sd_")) {
       draws[, , k] <- scaling$y_scale * draws[, , k]
     } else {
       if (!v %in% names(scaling$x_scale)) {
         stop("emit_koine(): draw `", v, "` has no design column to unscale ",
              "by.", call. = FALSE)
       }
-      draws[, , k] <- scaling$y_scale * draws[, , k] / scaling$x_scale[[v]]
+      draws[, , k] <- scaling$y_scale * draws[, , k] / scaling$x_scale[[v]] +
+        scaling$centre_weights[[v]]
     }
   } # ends k, over the canonical draw variables
   draws

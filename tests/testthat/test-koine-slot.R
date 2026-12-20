@@ -327,3 +327,60 @@ test_that("a contributed emit_koine() result carries no abstention stamp", {
   expect_identical(class(fk), c("flexybayes_koine", "list"))
   expect_false(.is_orchestra_decline(fk))
 })
+
+
+# ---------------------------------------------------------------- #
+# (9) the response mean comes back on a model with no intercept     #
+# ---------------------------------------------------------------- #
+
+# A variety factor with a random site intercept, (1 | g), written with or
+# without an intercept: the shape of a variety trial, in koine's home corner.
+.koine_factor_fb <- function(intercept, fixed = "v") {
+  structure(list(
+    response = "y", family = "gaussian", link = "identity",
+    intercept = intercept,
+    fixed_terms = list(list(type = if (fixed == "v") "factor" else "continuous",
+                            var = fixed)),
+    random_terms = list(list(type = "simple", var = "g"))
+  ), class = "fb_terms")
+}
+
+# The (1 | g) data with three varieties added at yield-like levels, so a lost
+# mean (about 5) cannot hide in Monte-Carlo noise.
+.koine_variety_data <- function() {
+  d <- .koine_test_data()
+  d$v <- factor(rep_len(c("A", "B", "C"), nrow(d)))
+  d$y <- d$y + c(A = 5.0, B = 5.6, C = 4.4)[as.character(d$v)]
+  d
+}
+
+# ORACLE: the two parameterisations are the same model, so each variety's mean
+# must be the same whichever way it is written. Before the fix the cell form
+# (y ~ 0 + v) came back short by mean(y), about 5, on every level.
+# Tolerance: the two fits differ only by the prior's placement and Monte-Carlo
+# noise over 800 draws; the probe of 2026-12-20 found 0.002 between the routes.
+test_that("emit_koine() gives the same level means with and without an intercept", {
+  skip_if_not_installed("koine")
+  skip_if_not_installed("posterior")
+  d <- .koine_variety_data()
+  fk_int <- emit_koine(.koine_factor_fb(TRUE), d, n_samples = 800L, seed = 4L)
+  fk_cell <- emit_koine(.koine_factor_fb(FALSE), d, n_samples = 800L, seed = 4L)
+  expect_identical(fk_int$status, "contributed")
+  expect_identical(fk_cell$status, "contributed")
+
+  b_int <- coef(fk_int)
+  b_cell <- coef(fk_cell)
+  means_int <- b_int[["(Intercept)"]] + c(0, b_int[["vB"]], b_int[["vC"]])
+  means_cell <- c(b_cell[["vA"]], b_cell[["vB"]], b_cell[["vC"]])
+  expect_lt(max(abs(means_cell - means_int)), 0.05)
+})
+
+test_that("emit_koine() does not centre a response when nothing makes a constant", {
+  skip_if_not_installed("koine")
+  skip_if_not_installed("posterior")
+  fk <- emit_koine(.koine_factor_fb(FALSE, fixed = "x"), .koine_variety_data(),
+                   n_samples = 200L, seed = 4L)
+  expect_identical(fk$status, "contributed")
+  expect_identical(fk$extras$scaling$y_center, 0)
+  expect_identical(unname(fk$extras$scaling$centre_weights), 0)
+})
