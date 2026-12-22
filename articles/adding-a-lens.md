@@ -178,21 +178,21 @@ nothing about their agreement can be explained by something they share.
 
 agree <- agreement_pairwise(tmb_draws, hub_draws)
 agree
-#>         param    mean_a    mean_b      sd_a      sd_b sd_ratio  q025_diff
-#> 1 (Intercept) 1.9751984 1.9299433 0.3330757 0.3173615 1.049515  0.1208578
-#> 2        sd_g 0.6450486 0.6602932 0.4486025 0.3786328 1.184796 -0.1342575
-#>   q975_diff wasserstein_1 mean_shift_sd     w1_sd    verdict
-#> 1 0.1726193    0.04229942    0.13587045 0.1269964 discordant
-#> 2 0.1950900    0.08295117    0.03398236 0.1849102 discordant
-#>                                      reason
-#> 1 mean shift 0.14 SD; Wasserstein-1 0.13 SD
-#> 2      Wasserstein-1 0.18 SD; SD ratio 1.18
+#>         param    mean_a    mean_b      sd_a      sd_b sd_ratio    q025_diff
+#> 1 (Intercept) 1.9433179 1.9299433 0.3286349 0.3173615 1.035522 -0.005453883
+#> 2        sd_g 0.6545604 0.6602932 0.3805058 0.3786328 1.004947 -0.101083126
+#>    q975_diff wasserstein_1 mean_shift_sd      w1_sd    verdict
+#> 1 0.08377273    0.01634082    0.04069752 0.04972332 concordant
+#> 2 0.21223834    0.07867793    0.01506605 0.20677198 discordant
+#>                  reason
+#> 1                  <NA>
+#> 2 Wasserstein-1 0.21 SD
 ```
 
 | param       | mean_a | mean_b | sd_ratio | w1_sd | verdict    |
 |:------------|-------:|-------:|---------:|------:|:-----------|
-| (Intercept) |  1.975 |   1.93 |    1.050 | 0.127 | discordant |
-| sd_g        |  0.645 |   0.66 |    1.185 | 0.185 | discordant |
+| (Intercept) |  1.943 |   1.93 |    1.036 | 0.050 | concordant |
+| sd_g        |  0.655 |   0.66 |    1.005 | 0.207 | discordant |
 
 Per-component agreement, TMB lens (a) against the hub’s INLA lens (b).
 {.table}
@@ -297,7 +297,7 @@ when it looks for what the two lenses have in common.
 
 ## Read
 
-On this run the intercept sits 0.13 reference SDs apart under the
+On this run the intercept sits 0.05 reference SDs apart under the
 Wasserstein-1 distance, and the pair’s overall verdict is `discordant`.
 The front door carries the `inla` lens’s answer regardless –
 [`quorum()`](https://max578.github.io/quorum/reference/quorum.md)
@@ -368,7 +368,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] quorum_0.1.0.9000
+#> [1] quorum_0.1.0.9001
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] tidyselect_1.2.1             viridisLite_0.4.3           
@@ -377,8 +377,8 @@ sessionInfo()
 #>  [7] S7_1.0.1                     fastmap_1.2.0               
 #>  [9] INLA_26.08.07                digest_0.6.39               
 #> [11] lifecycle_1.0.5              sf_1.1-4                    
-#> [13] StanHeaders_2.39.1.1         processx_3.10.0             
-#> [15] magrittr_2.0.5               kernR_0.10.0.9000           
+#> [13] StanHeaders_2.39.2           processx_3.10.0             
+#> [15] magrittr_2.0.5               kernR_0.13.0                
 #> [17] compiler_4.6.2               rlang_1.3.0                 
 #> [19] sass_0.5.0                   tools_4.6.2                 
 #> [21] yaml_2.3.12                  data.table_1.18.6.1         
@@ -393,18 +393,18 @@ sessionInfo()
 #> [39] MASS_7.3-66                  cli_3.6.6                   
 #> [41] rmarkdown_2.32               ragg_1.6.0                  
 #> [43] reformulas_0.4.4             generics_0.1.4              
-#> [45] otel_0.3.0                   RcppParallel_6.2.1          
+#> [45] otel_0.3.0                   RcppParallel_6.2.2          
 #> [47] minqa_1.2.8                  DBI_1.4.0                   
 #> [49] cachem_1.1.0                 proxy_0.4-29                
-#> [51] rstan_2.32.7                 tmbstan_1.2.1               
+#> [51] rstan_2.39.1                 tmbstan_1.2.1               
 #> [53] splines_4.6.2                parallel_4.6.2              
-#> [55] matrixStats_1.5.0            vctrs_0.7.4                 
+#> [55] matrixStats_1.6.0            vctrs_0.7.4                 
 #> [57] boot_1.3-32                  Matrix_1.7-6                
 #> [59] sandwich_3.1-3               jsonlite_2.0.0              
 #> [61] callr_3.8.0                  orchestraManifest_0.2.0.9000
-#> [63] RTMB_2.0                     systemfonts_1.3.6           
+#> [63] RTMB_3.0                     systemfonts_1.3.6           
 #> [65] jquerylib_0.1.4              flexyBayes_0.21.2           
-#> [67] units_1.0-1                  glue_1.8.1                  
+#> [67] units_1.1-1                  glue_1.8.1                  
 #> [69] nloptr_2.2.1                 pkgdown_2.2.1               
 #> [71] ps_1.9.3                     codetools_0.2-20            
 #> [73] gtable_0.3.6                 QuickJSR_1.11.0             
@@ -417,7 +417,7 @@ sessionInfo()
 #> [87] bslib_0.12.0                 MatrixModels_0.5-4          
 #> [89] class_7.3-24                 Rcpp_1.1.2                  
 #> [91] gridExtra_2.3.1              nlme_3.1-171                
-#> [93] mgcv_1.9-4                   xfun_0.63                   
+#> [93] mgcv_1.9-4                   xfun_0.64                   
 #> [95] fs_2.1.0                     zoo_1.9-1                   
 #> [97] pkgconfig_2.0.3
 ```

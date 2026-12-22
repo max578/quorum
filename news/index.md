@@ -2,6 +2,9 @@
 
 ## quorum (development version)
 
+- [`emit_koine()`](https://max578.github.io/quorum/reference/emit_koine.md)
+  puts the response mean back correctly when the model has no intercept
+  (`y ~ 0 + f`); before, every level came back short by the mean.
 - Attaching the package prints a message: this is a development release,
   all exports are experimental, and it is not on CRAN.
 - The package has a logo.

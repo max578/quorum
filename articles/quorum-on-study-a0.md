@@ -338,7 +338,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] quorum_0.1.0.9000
+#> [1] quorum_0.1.0.9001
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] gtable_0.3.6                 jsonlite_2.0.0              
@@ -347,14 +347,14 @@ sessionInfo()
 #>  [7] jquerylib_0.1.4              systemfonts_1.3.6           
 #>  [9] scales_1.4.0                 textshaping_1.1.0           
 #> [11] yaml_2.3.12                  fastmap_1.2.0               
-#> [13] kernR_0.10.0.9000            ggplot2_4.0.5               
+#> [13] kernR_0.13.0                 ggplot2_4.0.5               
 #> [15] R6_2.6.1                     labeling_0.4.3              
 #> [17] generics_0.1.4               knitr_1.52                  
 #> [19] tibble_3.3.1                 desc_1.4.3                  
 #> [21] bslib_0.12.0                 pillar_1.11.1               
 #> [23] RColorBrewer_1.1-3           rlang_1.3.0                 
 #> [25] orchestraManifest_0.2.0.9000 cachem_1.1.0                
-#> [27] xfun_0.63                    fs_2.1.0                    
+#> [27] xfun_0.64                    fs_2.1.0                    
 #> [29] sass_0.5.0                   S7_1.0.1                    
 #> [31] otel_0.3.0                   viridisLite_0.4.3           
 #> [33] cli_3.6.6                    withr_3.0.3                 

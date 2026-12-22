@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">quorum</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,7 +40,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="quorum-development-version">quorum (development version)<a class="anchor" aria-label="anchor" href="#quorum-development-version"></a></h2>
-<ul><li>Attaching the package prints a message: this is a development release, all exports are experimental, and it is not on CRAN.</li>
+<ul><li>
+<code><a href="../reference/emit_koine.html">emit_koine()</a></code> puts the response mean back correctly when the model has no intercept (<code>y ~ 0 + f</code>); before, every level came back short by the mean.</li>
+<li>Attaching the package prints a message: this is a development release, all exports are experimental, and it is not on CRAN.</li>
 <li>The package has a logo.</li>
 <li>README lists related packages.</li>
 <li>CI runs lintr (report-only) and test coverage.</li>

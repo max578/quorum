@@ -116,5 +116,5 @@ prior <- data.frame(p1 = rnorm(200, 1, 1), p2 = rnorm(200, 0, 1))
 fit <- fb_surrogate_ies(s, c(y = 2.3), obs_sd = 0.1, prior = prior)
 colMeans(fit$posterior)
 #>         p1         p2 
-#>  1.3984629 -0.2440402 
+#>  1.3984516 -0.2441955 
 ```
