@@ -55,6 +55,16 @@ with reason `unsupported_fit` (no adapter for the class),
 
 ## Details
 
+On an INLA fit the standard deviations are drawn from their joint
+posterior by
+[`flexyBayes::fb_variance_draws()`](https://aagi-aus.github.io/flexyBayes/reference/fb_variance_draws.html),
+separately from the coefficients. Each parameter's draws describe its
+own posterior, but a row of draws does not pair a coefficient with the
+standard deviation it was drawn under. For a quantity that needs both,
+use
+[`flexyBayes::fb_as_draws_simple()`](https://aagi-aus.github.io/flexyBayes/reference/fb_as_draws_simple.html)
+on the fit.
+
 The independence declaration is read off the fit's class rather than
 asked for, because the caller holding a fitted object cannot be expected
 to restate what the engine that produced it already determines. An INLA

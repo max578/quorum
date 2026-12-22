@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">quorum</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9001</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9002</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,6 +41,8 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="quorum-development-version">quorum (development version)<a class="anchor" aria-label="anchor" href="#quorum-development-version"></a></h2>
 <ul><li>
+<code><a href="../reference/lens_from_fit.html">lens_from_fit()</a></code> on an INLA fit takes smooth draws of the standard deviations. Before, they sat on a few points of INLA’s grid, and a comparison could call two matching posteriors discordant. These draws are not paired row by row with the coefficient draws.</li>
+<li>
 <code><a href="../reference/emit_koine.html">emit_koine()</a></code> puts the response mean back correctly when the model has no intercept (<code>y ~ 0 + f</code>); before, every level came back short by the mean.</li>
 <li>Attaching the package prints a message: this is a development release, all exports are experimental, and it is not on CRAN.</li>
 <li>The package has a logo.</li>

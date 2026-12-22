@@ -180,19 +180,16 @@ agree <- agreement_pairwise(tmb_draws, hub_draws)
 agree
 #>         param    mean_a    mean_b      sd_a      sd_b sd_ratio    q025_diff
 #> 1 (Intercept) 1.9433179 1.9299433 0.3286349 0.3173615 1.035522 -0.005453883
-#> 2        sd_g 0.6545604 0.6602932 0.3805058 0.3786328 1.004947 -0.101083126
-#>    q975_diff wasserstein_1 mean_shift_sd      w1_sd    verdict
-#> 1 0.08377273    0.01634082    0.04069752 0.04972332 concordant
-#> 2 0.21223834    0.07867793    0.01506605 0.20677198 discordant
-#>                  reason
-#> 1                  <NA>
-#> 2 Wasserstein-1 0.21 SD
+#> 2        sd_g 0.6545604 0.6472587 0.3805058 0.3086304 1.232885 -0.101895857
+#>    q975_diff wasserstein_1 mean_shift_sd      w1_sd    verdict        reason
+#> 1 0.08377273    0.01634082    0.04069752 0.04972332 concordant          <NA>
+#> 2 0.21209799    0.03279276    0.01918964 0.08618203 discordant SD ratio 1.23
 ```
 
 | param       | mean_a | mean_b | sd_ratio | w1_sd | verdict    |
 |:------------|-------:|-------:|---------:|------:|:-----------|
-| (Intercept) |  1.943 |   1.93 |    1.036 | 0.050 | concordant |
-| sd_g        |  0.655 |   0.66 |    1.005 | 0.207 | discordant |
+| (Intercept) |  1.943 |  1.930 |    1.036 | 0.050 | concordant |
+| sd_g        |  0.655 |  0.647 |    1.233 | 0.086 | discordant |
 
 Per-component agreement, TMB lens (a) against the hub’s INLA lens (b).
 {.table}
@@ -275,7 +272,7 @@ my_lens@fit(NULL, data_toy)
 #> <quorum::quorum_draws>
 #>  @ kind       : chr "parameters"
 #>  @ draws      : List of 1
-#>  .. $ (Intercept): num [1:200] 1.463 1.136 1.447 2.181 0.758 ...
+#>  .. $ (Intercept): num [1:200] 4.06 2.27 3.3 2.55 2.91 ...
 #>  @ grid       : NULL
 #>  @ n          : int 200
 #>  @ source     : chr "moment_matched"
@@ -368,7 +365,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] quorum_0.1.0.9001
+#> [1] quorum_0.1.0.9002
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] tidyselect_1.2.1             viridisLite_0.4.3           

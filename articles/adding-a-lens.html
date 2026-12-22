@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">quorum</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9001</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9002</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -246,13 +246,10 @@ share.</p>
 <span><span class="va">agree</span></span>
 <span><span class="co">#&gt;         param    mean_a    mean_b      sd_a      sd_b sd_ratio    q025_diff</span></span>
 <span><span class="co">#&gt; 1 (Intercept) 1.9433179 1.9299433 0.3286349 0.3173615 1.035522 -0.005453883</span></span>
-<span><span class="co">#&gt; 2        sd_g 0.6545604 0.6602932 0.3805058 0.3786328 1.004947 -0.101083126</span></span>
-<span><span class="co">#&gt;    q975_diff wasserstein_1 mean_shift_sd      w1_sd    verdict</span></span>
-<span><span class="co">#&gt; 1 0.08377273    0.01634082    0.04069752 0.04972332 concordant</span></span>
-<span><span class="co">#&gt; 2 0.21223834    0.07867793    0.01506605 0.20677198 discordant</span></span>
-<span><span class="co">#&gt;                  reason</span></span>
-<span><span class="co">#&gt; 1                  &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 2 Wasserstein-1 0.21 SD</span></span></code></pre></div>
+<span><span class="co">#&gt; 2        sd_g 0.6545604 0.6472587 0.3805058 0.3086304 1.232885 -0.101895857</span></span>
+<span><span class="co">#&gt;    q975_diff wasserstein_1 mean_shift_sd      w1_sd    verdict        reason</span></span>
+<span><span class="co">#&gt; 1 0.08377273    0.01634082    0.04069752 0.04972332 concordant          &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 2 0.21209799    0.03279276    0.01918964 0.08618203 discordant SD ratio 1.23</span></span></code></pre></div>
 <table class="table">
 <caption>Per-component agreement, TMB lens (a) against the hub’s INLA
 lens (b).</caption>
@@ -268,7 +265,7 @@ lens (b).</caption>
 <tr class="odd">
 <td align="left">(Intercept)</td>
 <td align="right">1.943</td>
-<td align="right">1.93</td>
+<td align="right">1.930</td>
 <td align="right">1.036</td>
 <td align="right">0.050</td>
 <td align="left">concordant</td>
@@ -276,9 +273,9 @@ lens (b).</caption>
 <tr class="even">
 <td align="left">sd_g</td>
 <td align="right">0.655</td>
-<td align="right">0.66</td>
-<td align="right">1.005</td>
-<td align="right">0.207</td>
+<td align="right">0.647</td>
+<td align="right">1.233</td>
+<td align="right">0.086</td>
 <td align="left">discordant</td>
 </tr>
 </tbody>
@@ -355,7 +352,7 @@ genuinely does not.</p>
 <span><span class="co">#&gt; &lt;quorum::quorum_draws&gt;</span></span>
 <span><span class="co">#&gt;  @ kind       : chr "parameters"</span></span>
 <span><span class="co">#&gt;  @ draws      : List of 1</span></span>
-<span><span class="co">#&gt;  .. $ (Intercept): num [1:200] 1.463 1.136 1.447 2.181 0.758 ...</span></span>
+<span><span class="co">#&gt;  .. $ (Intercept): num [1:200] 4.06 2.27 3.3 2.55 2.91 ...</span></span>
 <span><span class="co">#&gt;  @ grid       : NULL</span></span>
 <span><span class="co">#&gt;  @ n          : int 200</span></span>
 <span><span class="co">#&gt;  @ source     : chr "moment_matched"</span></span>
@@ -449,7 +446,7 @@ versions follow.</p>
 <span><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; other attached packages:</span></span>
-<span><span class="co">#&gt; [1] quorum_0.1.0.9001</span></span>
+<span><span class="co">#&gt; [1] quorum_0.1.0.9002</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
 <span><span class="co">#&gt;  [1] tidyselect_1.2.1             viridisLite_0.4.3           </span></span>

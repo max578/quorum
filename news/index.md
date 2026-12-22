@@ -2,6 +2,11 @@
 
 ## quorum (development version)
 
+- [`lens_from_fit()`](https://max578.github.io/quorum/reference/lens_from_fit.md)
+  on an INLA fit takes smooth draws of the standard deviations. Before,
+  they sat on a few points of INLA’s grid, and a comparison could call
+  two matching posteriors discordant. These draws are not paired row by
+  row with the coefficient draws.
 - [`emit_koine()`](https://max578.github.io/quorum/reference/emit_koine.md)
   puts the response mean back correctly when the model has no intercept
   (`y ~ 0 + f`); before, every level came back short by the mean.

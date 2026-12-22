@@ -19,7 +19,7 @@ the koine lens be compared component by component instead of by position."><meta
 
     <a class="navbar-brand me-2" href="../index.html">quorum</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9001</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9002</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -103,7 +103,12 @@ attached), <code>draws_unavailable</code> (the engine could not hand over draws)
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The independence declaration is read off the fit's class rather than asked
+    <p>On an INLA fit the standard deviations are drawn from their joint posterior
+by <code><a href="https://aagi-aus.github.io/flexyBayes/reference/fb_variance_draws.html" class="external-link">flexyBayes::fb_variance_draws()</a></code>, separately from the coefficients. Each
+parameter's draws describe its own posterior, but a row of draws does not
+pair a coefficient with the standard deviation it was drawn under. For a
+quantity that needs both, use <code><a href="https://aagi-aus.github.io/flexyBayes/reference/fb_as_draws_simple.html" class="external-link">flexyBayes::fb_as_draws_simple()</a></code> on the fit.</p>
+<p>The independence declaration is read off the fit's class rather than asked
 for, because the caller holding a fitted object cannot be expected to
 restate what the engine that produced it already determines. An INLA fit
 declares the Laplace sampler and the INLA objective, a brms fit declares

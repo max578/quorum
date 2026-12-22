@@ -59,7 +59,7 @@ quorum_manifest(v)
 #> <orchestraManifest::orchestra_manifest>
 #>  @ manifest_version  : chr "2.0.0-draft"
 #>  @ emitter_package   : chr "quorum"
-#>  @ emitter_version   : chr "0.1.0.9001"
+#>  @ emitter_version   : chr "0.1.0.9002"
 #>  @ inferential_target: chr "consensus"
 #>  @ run_id            : chr "quorum-ea231aa96be8"
 #>  @ method            : chr "quorum:consensus"
@@ -103,6 +103,6 @@ quorum_manifest(v)
 #>  .. $ lenses             : chr [1:2] "one" "two"
 #>  .. $ status             : chr "discordant"
 #>  .. $ independence_caveat: chr "Agreement between lenses fitted to the same data is agreement, not corroboration of a shared data fact."
-#>  @ timestamp         : POSIXct[1:1], format: "2026-12-22 03:31:22"
+#>  @ timestamp         : POSIXct[1:1], format: "2026-12-22 03:46:45"
 #>  @ data_hash         : chr "sha256:ea231aa96be845e9fec5fde370ead8fbdb1a8142efffd97b55b9cd085dc6750d"
 ```
