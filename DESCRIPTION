@@ -1,6 +1,6 @@
 Package: quorum
 Title: The Orchestra's Consensus Layer: Lenses in, a Typed Verdict Out
-Version: 0.1.0.9001
+Version: 0.1.0.9002
 Authors@R:
     person("Max", "Moldovan", email = "max.moldovan@gmail.com",
            role = c("aut", "cre"),
@@ -23,7 +23,7 @@ BugReports: https://github.com/max578/quorum/issues
 Depends:
     R (>= 4.1.0)
 Imports:
-    flexyBayes,
+    flexyBayes (>= 0.15.0),
     orchestraManifest,
     S7,
     stats,

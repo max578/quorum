@@ -255,6 +255,39 @@ test_that("lens_from_fit canonicalises a real INLA fit's draw names", {
   expect_lt(mean(draws[["x"]]), 1.1)
 })
 
+test_that("an INLA lens draws its standard deviations off the grid", {
+  skip_if_not_installed("INLA")
+  fit <- .toy_inla_fit(.toy_gaussian())
+  d <- S7::prop(lens_from_fit(fit, n_samples = 1000L), "fit")(NULL, NULL)
+  draws <- S7::prop(d, "draws")
+  expect_gt(length(unique(draws[["sigma"]])), 900L)
+  expect_gt(length(unique(draws[["sd_g"]])), 900L)
+  expect_equal(S7::prop(d, "diagnostics")$variance_draws, "continuous")
+
+  # INLA's own posterior summary is the reference: the precision's quantiles,
+  # mapped to the SD scale, bracket the draws at the same probabilities.
+  hyper <- fit$inla$summary.hyperpar
+  prec <- hyper["Precision for the Gaussian observations", ]
+  expect_equal(unname(quantile(draws[["sigma"]], c(0.025, 0.5, 0.975))),
+               1 / sqrt(c(prec[["0.975quant"]], prec[["0.5quant"]],
+                          prec[["0.025quant"]])),
+               tolerance = 0.05)
+})
+
+test_that("an INLA lens keeps the grid draws, and says so, without smooth ones", {
+  skip_if_not_installed("INLA")
+  fit <- .toy_inla_fit(.toy_gaussian())
+  testthat::local_mocked_bindings(
+    fb_variance_draws = function(...) stop("no sampler"),
+    .package = "flexyBayes"
+  )
+  expect_warning(l <- lens_from_fit(fit, n_samples = 100L), "no sampler")
+  d <- S7::prop(l, "fit")(NULL, NULL)
+  expect_equal(S7::prop(d, "diagnostics")$variance_draws, "grid")
+  expect_setequal(names(S7::prop(d, "draws")),
+                  c("(Intercept)", "x", "sigma", "sd_g"))
+})
+
 # ---- lens_koine --------------------------------------------------------------
 
 test_that("lens_koine declares the fourth opinion without fitting it", {

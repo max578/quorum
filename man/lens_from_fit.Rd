@@ -39,6 +39,12 @@ whatever the engine stored. That is what lets an INLA lens, a brms lens and
 the koine lens be compared component by component instead of by position.
 }
 \details{
+On an INLA fit the standard deviations are drawn from their joint posterior
+by \code{flexyBayes::fb_variance_draws()}, separately from the coefficients. Each
+parameter's draws describe its own posterior, but a row of draws does not
+pair a coefficient with the standard deviation it was drawn under. For a
+quantity that needs both, use \code{flexyBayes::fb_as_draws_simple()} on the fit.
+
 The independence declaration is read off the fit's class rather than asked
 for, because the caller holding a fitted object cannot be expected to
 restate what the engine that produced it already determines. An INLA fit

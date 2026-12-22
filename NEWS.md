@@ -1,5 +1,9 @@
 # quorum (development version)
 
+* `lens_from_fit()` on an INLA fit takes smooth draws of the standard
+  deviations. Before, they sat on a few points of INLA's grid, and a comparison
+  could call two matching posteriors discordant. These draws are not paired row
+  by row with the coefficient draws.
 * `emit_koine()` puts the response mean back correctly when the model has no
   intercept (`y ~ 0 + f`); before, every level came back short by the mean.
 * Attaching the package prints a message: this is a development release, all
